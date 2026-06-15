@@ -73,6 +73,15 @@ bool ABXGameModeBase::IsGuessNumberString(ABXPlayerController* InChattingPlayerC
 		}
 		if (UniqueDigits.Num() <= 2)
 		{
+
+			for (int32 i = AllPlayerControllers.Num() - 1; i >= 0; --i)
+			{
+				ABXPlayerController* BXPlayerController = AllPlayerControllers[i].Get();
+				if (IsValid(BXPlayerController) == true)
+				{
+					BXPlayerController->NotificationText = FText::FromString(TEXT("Please Input 3 Numbers"));
+				}
+			}
 			bIsUnique = false;
 		}
 		if (bIsUnique == false)
